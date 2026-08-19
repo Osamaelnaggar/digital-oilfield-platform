@@ -1,0 +1,11 @@
+well_id,field,latitude,longitude,status,coord_source
+15/9-F-1 C,VOLVE,58.449779120971115,1.8896775687950411,Producer,"SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-F-11,VOLVE,58.45147195839822,1.8948473605811873,Producer,"SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-F-12,VOLVE,58.43618354695775,1.900412447032735,Producer,"SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-F-14,VOLVE,58.44952279403981,1.8966212861055392,Producer,"SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-F-15 D,VOLVE,58.43686227265351,1.8899077187579114,Producer,"SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-F-4,VOLVE,58.44171596048465,1.8994352997769721,Injector,"SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-F-5,VOLVE,58.44717730240161,1.8973552322654166,Producer (converted from injector),"SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-19 A,VOLVE,58.44316828397655,1.8854447744356955,"Exploration/appraisal (logged, no production)","SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-19 BT2,VOLVE,58.44539169574031,1.8821763451220834,"Exploration/appraisal (logged, no production)","SYNTHETIC — field center is real (NPD), per-well offset is fabricated"
+15/9-19 SR,VOLVE,58.45085262343985,1.8935332879824414,"Exploration/appraisal (logged, no production)","SYNTHETIC — field center is real (NPD), per-well offset is fabricated"

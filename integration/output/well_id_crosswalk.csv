@@ -1,0 +1,17 @@
+source_well_id,canonical_well_id,source_field_label,canonical_field
+B-A01,NZB-A01,SSB,North Zahra B
+B-A02,NZB-A02,SSB,North Zahra B
+B-B01,NZB-B01,SSB,North Zahra B
+SDB-C01,SDB-C01,SDB,South Dabaa
+SDB-C02,SDB-C02,SDB,South Dabaa
+SDB-D01,SDB-D01,SDB,South Dabaa
+EGB-E01,EGB-E01,EGS,East Gebel
+EGB-E02,,EGS,
+RF-01,NFR-01,RFe Field,Nefertari
+RF-02,NFR-02,RFe Field,Nefertari
+RF-03,NFR-03,RFe Field,Nefertari
+RF-04,NFR-04,RFe Field,Nefertari
+RF-05,NFR-05,RFe Field,Nefertari
+RF-06,NFR-06,RFe Field,Nefertari
+RSH-01,RSH-01,Ras Field,Rashida
+RSH-02,RSH-02,Ras Field,Rashida

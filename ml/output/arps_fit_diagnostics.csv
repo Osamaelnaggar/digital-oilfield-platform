@@ -1,0 +1,8 @@
+well_id,fit_r2,fit_rmse,fit_mae,n_points,note
+15/9-F-1 C,0.5442541354567301,1034.6901515153627,780.6733756449271,430,"Curve fit diagnostic, not an iterative training loss — Arps has no learning curve."
+15/9-F-11,-5.409960393083059,6376.388800862784,5863.3954840569695,1123,"Curve fit diagnostic, not an iterative training loss — Arps has no learning curve."
+15/9-F-12,0.07126751450037294,10128.509384278696,6792.763744664348,2834,"Curve fit diagnostic, not an iterative training loss — Arps has no learning curve."
+15/9-F-14,0.8294072419118886,3347.5842676173183,1994.4479466126725,2721,"Curve fit diagnostic, not an iterative training loss — Arps has no learning curve."
+15/9-F-15 D,0.26782506511151993,342.59475995411583,246.8138290327951,767,"Curve fit diagnostic, not an iterative training loss — Arps has no learning curve."
+15/9-F-4,,3.3598548640212145,2.909677975486536,3327,"Curve fit diagnostic, not an iterative training loss — Arps has no learning curve."
+15/9-F-5,0.10795087460995412,279.22162144423817,135.79700134361576,3275,"Curve fit diagnostic, not an iterative training loss — Arps has no learning curve."

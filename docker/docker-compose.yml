@@ -1,0 +1,206 @@
+# Purpose
+
+# This file starts:
+
+# PostgreSQL
+# Airflow Webserver
+# Airflow Scheduler
+# Airflow Triggerer
+# Airflow Initialization
+# Oilfield Application Container
+# Streamlit Capstone Dashboard   <- NEW
+# Ollama (local LLM)             <- NEW
+#  -----------------------------------------
+version: '3.8'
+
+x-airflow-common: &airflow-common
+
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+
+  env_file:
+    - ../config/.env
+
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://oilfield:oilfield123@postgres:5432/digital_oilfield
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "True"
+
+    # IMPORTANT: Same secret key for all Airflow components
+    AIRFLOW__WEBSERVER__SECRET_KEY: "oilfield-airflow-secret-key-2026"
+
+    AIRFLOW_UID: 50000
+    PYTHONPATH: /opt/project
+
+  volumes:
+    - ../airflow/dags:/opt/airflow/dags
+    - ../airflow/logs:/opt/airflow/logs
+    - ../airflow/plugins:/opt/airflow/plugins
+    - ../etl:/opt/project/etl
+    - ../quality:/opt/project/quality
+    - ../ml:/opt/project/ml
+    - ../monitoring:/opt/project/monitoring
+    - ../data:/opt/project/data
+    # Real Volve source data (production workbook + LAS/DLIS) — etl/extract.py
+    # reads the production workbook directly from here. oilfield_app and
+    # streamlit_dashboard already see this folder because they mount the
+    # whole repo root (../:/opt/project); the Airflow containers use this
+    # narrower mount list, so it needs adding explicitly.
+    - ../Volove Data North Sea:/opt/project/Volove Data North Sea
+
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: oilfield_postgres
+
+    environment:
+      POSTGRES_USER: oilfield
+      POSTGRES_PASSWORD: oilfield123
+      POSTGRES_DB: digital_oilfield
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database:/docker-entrypoint-initdb.d
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oilfield -d digital_oilfield"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@oilfield.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+
+    ports:
+      - "5050:80"
+
+    depends_on:
+      - postgres
+
+
+  airflow-init:
+    <<: *airflow-common
+    container_name: airflow_init
+
+    command: >
+      bash -c "
+      airflow db migrate &&
+      airflow users create
+      --username admin
+      --password admin
+      --firstname Admin
+      --lastname User
+      --role Admin
+      --email admin@oilfield.com
+      "
+
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: airflow_webserver
+    command: webserver
+    ports:
+      - "8081:8080"
+    restart: always
+
+
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: airflow_scheduler
+    command: scheduler
+    restart: always
+
+
+  airflow-triggerer:
+    <<: *airflow-common
+    container_name: airflow_triggerer
+    command: triggerer
+    restart: always
+
+
+  oilfield_app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
+    container_name: oilfield_app
+    entrypoint: []
+
+    volumes:
+      - ../:/opt/project
+
+    command: tail -f /dev/null
+
+    depends_on:
+      - postgres
+
+
+  streamlit_dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
+    container_name: oilfield_streamlit
+    entrypoint: []
+
+    volumes:
+      - ../:/opt/project
+
+    working_dir: /opt/project
+
+    command: streamlit run dashboard/app.py --server.address=0.0.0.0 --server.port=8501
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      PYTHONPATH: /opt/project
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+
+
+  ollama:
+    image: ollama/ollama
+    container_name: oilfield_ollama
+
+    ports:
+      - "11434:11434"
+
+    volumes:
+      - ollama_data:/root/.ollama
+
+    # Pulls a small model on first start so the dashboard's "Ask the Data"
+    # tab has something to call immediately. Change the model name here if
+    # you'd rather use a different one — the dashboard's model field is also
+    # editable at runtime.
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "ollama serve &
+      sleep 3 &&
+      ollama pull llama3 &&
+      wait"
+
+
+volumes:
+  postgres_data:
+  ollama_data:

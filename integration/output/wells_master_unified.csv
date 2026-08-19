@@ -1,0 +1,11 @@
+well_id,status,first_date,last_date,field,well_category,source_systems,latitude,longitude,depth_m
+15/9-F-1 C,Producer,2014-04-07,2016-04-21,VOLVE,production,real (Volve production data.xlsx),58.449779120971115,1.8896775687950411,
+15/9-F-11,Producer,2013-07-08,2016-09-17,VOLVE,production,real (Volve production data.xlsx),58.45147195839822,1.8948473605811873,
+15/9-F-12,Producer,2008-02-12,2016-09-17,VOLVE,production,real (Volve production data.xlsx),58.43618354695775,1.900412447032735,
+15/9-F-14,Producer,2008-02-12,2016-09-17,VOLVE,production,real (Volve production data.xlsx),58.44952279403981,1.8966212861055392,
+15/9-F-15 D,Producer,2014-01-12,2016-09-17,VOLVE,production,real (Volve production data.xlsx),58.43686227265351,1.8899077187579114,
+15/9-F-4,Injector,2007-09-01,2016-12-01,VOLVE,production,real (Volve production data.xlsx),58.44171596048465,1.8994352997769721,
+15/9-F-5,Producer (converted from injector),2007-09-01,2016-09-18,VOLVE,production,real (Volve production data.xlsx),58.44717730240161,1.8973552322654166,
+15/9-19 A,"Exploration/appraisal (logged, no production)",,,VOLVE,exploration,real (Volve LAS/DLIS logs),58.44316828397655,1.8854447744356955,1257.25684032
+15/9-19 BT2,"Exploration/appraisal (logged, no production)",,,VOLVE,exploration,real (Volve LAS/DLIS logs),58.44539169574031,1.8821763451220834,1295.34708672
+15/9-19 SR,"Exploration/appraisal (logged, no production)",,,VOLVE,exploration,real (Volve LAS/DLIS logs),58.45085262343985,1.8935332879824414,1407.66686208

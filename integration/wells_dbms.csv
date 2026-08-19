@@ -1,0 +1,9 @@
+well_id,field,well_type,spud_date,status
+RF-01,RFe Field,Producer,3/14/2019,Active
+RF-02,RFe Field,Producer,6/2/2019,Active
+RF-03,RFe Field,Producer,1/20/2020,Active
+RF-04,RFe Field,Producer,8/11/2020,Active
+RF-05,RFe Field,Injector,2/5/2021,Active
+RF-06,RFe Field,Producer,9/30/2021,Shut-in
+RSH-01,Ras Field,Producer,11/12/2018,Active
+RSH-02,Ras Field,Producer,4/18/2019,Active

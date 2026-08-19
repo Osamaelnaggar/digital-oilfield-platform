@@ -1,0 +1,177 @@
+# PURPOSE
+
+# This file defines an enterprise CI/CD pipeline for the Digital Oilfield Platform.
+
+# It automates:
+
+# Code validation
+# ETL unit testing
+# Data quality checks
+# ML model training verification
+# Docker build validation
+# Deployment readiness checks
+
+# This simulates a real DevOps pipeline used in industrial data platforms.
+
+# PIPELINE FLOW
+# CODE PUSH
+#    ↓
+# LINT + FORMAT CHECK
+#    ↓
+# UNIT TESTS (ETL + QUALITY)
+#    ↓
+# FEATURE ENGINEERING TEST
+#    ↓
+# ML MODEL TRAIN TEST
+#    ↓
+# DOCKER BUILD
+#    ↓
+# DEPLOYMENT VALIDATION
+
+# ==========================================================
+# FILE: deployment/ci_cd_pipeline.yml
+# ==========================================================
+
+name: Digital Oilfield CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  # ========================================================
+  # 1. CODE QUALITY CHECK
+  # ========================================================
+  code_quality:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install flake8 black
+
+      - name: Lint code (flake8)
+        run: flake8 .
+
+      - name: Format check (black)
+        run: black --check .
+
+  # ========================================================
+  # 2. UNIT TESTS (ETL + DATA QUALITY)
+  # ========================================================
+  etl_tests:
+
+    runs-on: ubuntu-latest
+    needs: code_quality
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install pandas pytest numpy
+
+      - name: Run ETL tests
+        run: |
+          pytest tests/test_etl.py
+
+  # ========================================================
+  # 3. DATA QUALITY TESTS
+  # ========================================================
+  quality_tests:
+
+    runs-on: ubuntu-latest
+    needs: etl_tests
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Install dependencies
+        run: |
+          pip install pandas pytest numpy
+
+      - name: Run data quality tests
+        run: |
+          pytest tests/test_quality.py
+
+  # ========================================================
+  # 4. ML PIPELINE TEST
+  # ========================================================
+  ml_tests:
+
+    runs-on: ubuntu-latest
+    needs: quality_tests
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install ML dependencies
+        run: |
+          pip install pandas scikit-learn xgboost tensorflow
+
+      - name: Run feature engineering
+        run: |
+          python ml/feature_engineering.py
+
+      - name: Run Random Forest training
+        run: |
+          python ml/random_forest.py
+
+      - name: Run XGBoost training
+        run: |
+          python ml/xgboost_model.py
+
+  # ========================================================
+  # 5. DOCKER BUILD VALIDATION
+  # ========================================================
+  docker_build:
+
+    runs-on: ubuntu-latest
+    needs: ml_tests
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: |
+          docker build -t digital-oilfield-platform .
+
+  # ========================================================
+  # 6. FINAL DEPLOYMENT CHECK
+  # ========================================================
+  deployment_validation:
+
+    runs-on: ubuntu-latest
+    needs: docker_build
+
+    steps:
+      - name: Deployment Ready Check
+        run: |
+          echo "===================================="
+          echo "DIGITAL OILFIELD PLATFORM READY"
+          echo "CI/CD PIPELINE SUCCESSFUL"
+          echo "===================================="

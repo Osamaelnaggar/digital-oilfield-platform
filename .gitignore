@@ -1,0 +1,83 @@
+# ==========================================================
+# Python
+# ==========================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# ==========================================================
+# Data — raw source data, generated pipeline outputs, and trained model
+# binaries are NOT versioned here. They're either too large for git (the
+# real Volve LAS/DLIS files run ~195 MB, and Postgres/pipeline output
+# regenerates from scratch on every run) or environment-specific. See the
+# README's "Getting the data" / "How to run" sections for how to
+# regenerate everything from source.
+# ==========================================================
+Volove Data North Sea/
+data/raw/
+data/processed/
+data/models/
+data/predictions/
+docker/postgres_data/
+logs/
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# Regenerated data-quality pipeline output — the outlier report is a full
+# row-level re-export (~8 MB) rather than a summary, so it's excluded like
+# the other data/processed|models|predictions folders above. The small
+# summary/duplicate/null check reports ARE kept tracked (a few hundred
+# bytes each, useful as real evidence the QA pipeline runs).
+data/validation_reports/outlier_detection_report.csv
+
+# Large binary artifacts anywhere in the tree
+*.h5
+*.keras
+*.pkl
+*.parquet
+
+# ml/output/*.csv (six-model comparison results, predictions, learning
+# curves) ARE kept tracked on purpose — they're small, human-readable,
+# and the actual analysis results this project produces. Only the heavy
+# lithofacies label log is excluded here since it's a full log re-export,
+# not a summary:
+ml/output/lithofacies_labeled_log*.csv
+
+# ==========================================================
+# Streamlit / secrets
+# ==========================================================
+.streamlit/secrets.toml
+.env
+*.env
+
+# Real DB credentials — contains a literal password. config/database.ini.example
+# ships instead as the template; copy it to config/database.ini and fill in
+# real values locally (Docker Compose's default is host=postgres, db=digital_oilfield,
+# user=oilfield, port=5432 — see README "How to run").
+config/database.ini
+
+# ==========================================================
+# OS / editor cruft
+# ==========================================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+~$*.docx
+
+# ==========================================================
+# Misc project-specific
+# ==========================================================
+*.zip
+RUN.txt

@@ -1,0 +1,31 @@
+project:
+
+  name: Digital Oilfield Platform
+
+  version: 1.0
+
+paths:
+
+  incoming_data: data/incoming
+
+  processed_data: data/processed
+
+  archive_data: data/archive
+
+  validation_reports: data/validation_reports
+
+quality:
+
+  null_threshold: 0
+
+  duplicate_threshold: 0
+
+  zscore_limit: 3
+
+forecasting:
+
+  forecast_days: 30
+
+alerts:
+
+  email_enabled: true

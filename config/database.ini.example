@@ -1,0 +1,6 @@
+[postgresql]
+host=postgres
+database=digital_oilfield
+user=oilfield
+password=CHANGE_ME
+port=5432

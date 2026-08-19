@@ -1,0 +1,8 @@
+1- data_generator/generate_synthetic_oilfield_data.py
+the output will be in this path ?
+DigitalOilfieldPlatform\data\synthetic
+
+2- email_ingestion.py
+does it will connect o gmail? means it will needs credential?
+
+3- what is the usage of (instructor_notes.py & labs.py)

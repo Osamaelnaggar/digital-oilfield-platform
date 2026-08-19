@@ -1,0 +1,9 @@
+well_id,field,type,depth_m,latitude,longitude,status,owner_eng
+NZB-A01,North Zahra B,Producer,3240,29.142,28.431,Active,A. Hassan
+NZB-A02,North Zahra B,Producer,3310,29.145,28.436,Active,A. Hassan
+NZB-B01,North Zahra B,Producer,3180,29.138,28.428,Active,M. Ibrahim
+SDB-C01,South Dabaa,Producer,2980,28.892,27.915,Active,S. Khalil
+SDB-C02,South Dabaa,Producer,3050,28.887,27.919,Active,S. Khalil
+SDB-D01,South Dabaa,Producer,2910,28.901,27.908,Active,R. Mostafa
+EGB-E01,East Gebel,Producer,3500,29.511,29.201,Active,M. Ibrahim
+EGB-E02,East Gebel,Producer,3420,29.516,29.206,Active,M. Ibrahim

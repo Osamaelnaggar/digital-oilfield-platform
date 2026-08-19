@@ -1,0 +1,2 @@
+timestamp,data_quality_score,quality_status,null_issues,duplicate_issues,outlier_issues
+2026-08-19 16:44:47.284733,83.61,WARNING,34,0,15630

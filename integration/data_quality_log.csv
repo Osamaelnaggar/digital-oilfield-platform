@@ -1,0 +1,2 @@
+check_date,check_type,issue_count,remarks
+2026-08-19,negative_water_volume,4,"BORE_WAT_VOL negative in 4 of 15634 real source rows (min -2879.7 bbl) — genuine anomaly in the source spreadsheet, not introduced by this pipeline. Left as-is (not clipped)."

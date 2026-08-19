@@ -1,0 +1,31 @@
+legacy_well_id,legacy_source_file,canonical_well_id,field,mapping_basis
+WELL-001,production.csv;production_history.csv,NZB-B01,North Zahra B,Filled gap - NZB-B01 had no production series (sensors.csv only)
+WELL-002,production.csv;production_history.csv,NFR-01,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-003,production.csv;production_history.csv,NFR-02,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-004,production.csv;production_history.csv,NFR-03,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-005,production_history.csv,NFR-04,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-006,production.csv;production_history.csv,NFR-05,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-007,production_history.csv,NFR-06,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-008,production_history.csv,NFR-07,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-009,production_history.csv,NFR-08,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-010,production_history.csv,NFR-09,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-011,production_history.csv,NFR-10,Moghra,Filled gap - Moghra wells had zero production coverage
+WELL-012,production_history.csv,RSH-11,Rashida,Filled gap - RSH-11..21 had zero production coverage
+WELL-013,production_history.csv,RSH-12,Rashida,Filled gap - RSH-11..21 had zero production coverage
+WELL-014,production_history.csv,RSH-13,Rashida,Filled gap - RSH-11..21 had zero production coverage
+WELL-015,production_history.csv,RSH-14,Rashida,Filled gap - RSH-11..21 had zero production coverage
+WELL-016,production_history.csv,RSH-15,Rashida,Filled gap - RSH-11..21 had zero production coverage
+WELL-017,production_history.csv,RSH-16,Rashida,Filled gap - RSH-11..21 had zero production coverage
+WELL-018,production_history.csv,RSH-17,Rashida,Filled gap - RSH-11..21 had zero production coverage
+RSH-01,production.csv,RSH-01,Rashida,Already canonical - no change
+RSH-02,production.csv,RSH-02,Rashida,Already canonical - no change
+Norht_sea-01,daily_production.csv,NZB-A01,North Zahra B,Typo'd placeholder name resolved to existing North Zahra B well
+Norht_sea-02,daily_production.csv,NZB-A02,North Zahra B,Typo'd placeholder name resolved to existing North Zahra B well
+East_sea-02,daily_production.csv,EGB-E03,East Gebel,New producer added - EGB-E02 is an Injector so oil volumes were not assigned to it
+SDB-C01,daily_production.csv,SDB-C01,South Dabaa,Already canonical - no change
+SDB-C02,daily_production.csv,SDB-C02,South Dabaa,Already canonical - no change
+SDB-D01,daily_production.csv,SDB-D01,South Dabaa,Already canonical - no change
+EGB-E01,daily_production.csv,EGB-E01,East Gebel,Already canonical - no change
+B-A01,wells.csv,NZB-A01,North Zahra B,Legacy SSB field-code duplicate of NZB-A01 (same lat/lon/depth)
+B-A02,wells.csv,NZB-A02,North Zahra B,Legacy SSB field-code duplicate of NZB-A02 (same lat/lon/depth)
+B-B01,wells.csv,NZB-B01,North Zahra B,Legacy SSB field-code duplicate of NZB-B01 (same lat/lon/depth)

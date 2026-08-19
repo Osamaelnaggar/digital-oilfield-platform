@@ -1,0 +1,106 @@
+# PURPOSE
+
+# This file defines the full enterprise deployment stack for the Digital Oilfield Platform.
+
+# It orchestrates:
+
+# PostgreSQL (data warehouse)
+# Apache Airflow (orchestration)
+# Airflow scheduler + webserver
+# Shared volumes for pipelines
+# Environment configuration
+# ARCHITECTURE
+#                 ┌──────────────┐
+#                 │   Airflow     │
+#                 │  Webserver    │
+#                 └──────┬────────┘
+#                        │
+#         ┌──────────────┼──────────────┐
+#         │              │              │
+# ┌───────▼──────┐ ┌─────▼─────┐ ┌──────▼──────┐
+# │ Scheduler     │ │ Workers   │ │ Logs        │
+# └───────┬──────┘ └─────┬─────┘ └──────┬──────┘
+#         │              │              │
+#         └──────────────┼──────────────┘
+#                        │
+#                ┌───────▼────────┐
+#                │  PostgreSQL     │
+#                │  Data Warehouse │
+#                └─────────────────┘
+
+version: "3.9"
+
+services:
+
+  # ======================================================
+  # POSTGRES DATABASE (DATA WAREHOUSE)
+  # ======================================================
+  postgres:
+    image: postgres:15
+    container_name: oilfield_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: oilfield
+      POSTGRES_PASSWORD: oilfield123
+      POSTGRES_DB: oilfield_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # ======================================================
+  # AIRFLOW DATABASE INIT
+  # ======================================================
+  airflow-init:
+    image: apache/airflow:2.8.1
+    depends_on:
+      - postgres
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://oilfield:oilfield123@postgres:5432/oilfield_db
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    command: db init
+
+  # ======================================================
+  # AIRFLOW WEBSERVER
+  # ======================================================
+  airflow-webserver:
+    image: apache/airflow:2.8.1
+    container_name: airflow_webserver
+    restart: always
+    depends_on:
+      - postgres
+      - airflow-init
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://oilfield:oilfield123@postgres:5432/oilfield_db
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes:
+      - ../airflow:/opt/airflow/dags
+      - ../logs:/opt/airflow/logs
+      - ../etl:/opt/airflow/etl
+    ports:
+      - "8080:8080"
+    command: webserver
+
+  # ======================================================
+  # AIRFLOW SCHEDULER
+  # ======================================================
+  airflow-scheduler:
+    image: apache/airflow:2.8.1
+    container_name: airflow_scheduler
+    restart: always
+    depends_on:
+      - airflow-webserver
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://oilfield:oilfield123@postgres:5432/oilfield_db
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes:
+      - ../airflow:/opt/airflow/dags
+      - ../logs:/opt/airflow/logs
+      - ../etl:/opt/airflow/etl
+    command: scheduler
+
+volumes:
+  postgres_data:
